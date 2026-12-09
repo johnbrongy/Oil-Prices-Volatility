@@ -9,3 +9,20 @@ To get them, open `extract_gdelt_colab.ipynb` in google colab and run all cells.
 The date range and the output folder are set at the top of `extract_gdelt.py` (`START`, `END`, `OUT`). To run it somewhere other than google colab, change `OUT` to a local folder.
 
 Things to note: GDELT has no files at all from 15 June to 1 July 2025 and some days are missing a few 15-minute files.
+
+## FRED
+
+Daily prices and indexes from FRED. (In google drive)
+
+| File | FRED series | What it is | Starts |
+|---|---|---|---|
+| `brent.csv` | DCOILBRENTEU | Brent price (USD per barrel) | 1987 |
+| `wti.csv` | DCOILWTICO | WTI price (USD per barrel) | 1986 |
+| `ovx.csv` | OVXCLS | OVX, CBOE crude oil volatility index | 2007 |
+| `dollar_index.csv` | DTWEXBGS | Broad US dollar index | 2006 |
+
+To get them, open `extract_fred_colab.ipynb` in google colab and run all cells. It saves the 4 csv files to `MyDrive/oil-volatility-project/data/raw/fred/`. It takes a few seconds and running it again just overwrites the files with the latest data.
+
+Each csv is exactly what FRED gives, two columns: `observation_date` and the series id. The full history is downloaded, the dates get cut to Feb 2015 - Dec 2025 later.
+
+Things to note: days with no price (like holidays) have an empty value instead of a number. WTI also has one negative price on 20 April 2020 (-36.98), this is real and not an error.
