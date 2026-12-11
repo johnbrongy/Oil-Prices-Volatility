@@ -49,6 +49,10 @@ def main():
     dollar_change = df["dollar_index"] - previous_dollar
     df["usd_ret"] = dollar_change / previous_dollar
 
+    df["ovx"] = df["ovx"].shift(1)
+    df["spread"] = df["spread"].shift(1)
+    df["usd_ret"] = df["usd_ret"].shift(1)
+
     eia = pd.read_excel(f"{RAW}/eia/crude_inventories.xls", sheet_name="Data 1", skiprows=2)
     eia.columns = ["week", "stocks"]
     eia["week"] = pd.to_datetime(eia["week"])
