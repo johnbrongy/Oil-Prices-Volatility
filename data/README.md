@@ -26,3 +26,23 @@ To get them, open `extract_fred_colab.ipynb` in google colab and run all cells. 
 For each csv, there are two columns: `observation_date` and the series id corresponding to the data you want. As the csvs are recorded from the years of 1987/1986 etc while the range of GDELT data is Feb 2015 - Dec 2025, the extra data will be truncated at a later step.
 
 Things to note: days with no price (like holidays) have an empty value instead of a number. WTI also has one negative price on 20 April 2020 (-36.98), this is not an error.
+
+## EIA crude inventories
+
+Weekly US crude oil inventories from the EIA. Each unit is a thousand barrels and data collection starts from 1982.
+
+To get it, open `extract_eia_colab.ipynb` in google colab and run all cells. It saves `crude_inventories.xls` to `MyDrive/oil-volatility-project/data/raw/eia/`. Running it again overwrites it with the latest data.
+
+If you are using pandas, note that you need xlrd to open .xls files (`pip install xlrd`).
+
+Things to note: The date recorded in the first column is the Friday that the week ends on. However, the EIA only releases the stock value on the following Wednesday. Hence we need to map each stock value to the following Wednesday of the date recorded in the date column.
+
+## GPR index
+
+Daily geopolitical risk (GPR) index from Caldara and Iacoviello. Source is from https://www.matteoiacoviello.com/gpr.htm and year of collection Starts from 1985. (In google drive)
+
+To get it, open `extract_gpr_colab.ipynb` in google colab and run all cells. It saves `gpr_daily.xls` to `MyDrive/oil-volatility-project/data/raw/gpr/`. Running it again overwrites it with the latest data.
+
+The main index we should focus on is `GPRD`. `GPRD_ACT` measures news about geopolitical conflicts actually happening and `GPRD_THREAT` measures news about risks that might happen.`GPRD_MA7` and `GPRD_MA30` are the averages of `GPRD` over 7 and 30 days respectively. `N10D` is the number of news articles that day. The index has been scaled such that the average of the daily GPR value over every day from 1985-2019 is 100. If you are using pandas, note that you need xlrd to open .xls files
+
+Things to note: it has every calendar day including weekends, while oil prices only have weekdays.
