@@ -2,8 +2,8 @@ import os
 import pandas as pd
 from concurrent.futures import ThreadPoolExecutor
 
-RAW = "/content/drive/MyDrive/oil-volatility-project/data/raw/gdelt"
-OUT = "/content/drive/MyDrive/oil-volatility-project/data/processed/gdelt_daily"
+RAW = "/content/gdelt_raw"
+OUT = "/content/gdelt_daily"
 TMP = "gdelt_tmp"
 
 COLUMN_NUMBERS = [7, 17, 29, 30, 31, 34, 59]
