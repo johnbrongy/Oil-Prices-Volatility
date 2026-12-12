@@ -1,4 +1,4 @@
-# Oil-Prices-Volatility
+# Predicting Oil Prices Volatility
 Goal of this project is to build a machine learning system that forecasts the short term volatility of oil prices from geopolitical events. In particular, the model will learn which countries and events will contribute to the highest volatility in oil prices and how these influences affect global oil producers and consumers. 
 
 The model takes as input:
